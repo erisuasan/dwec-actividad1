@@ -1,10 +1,10 @@
 // ROL A — FORMULARIO
 // Solo debes modificar este archivo durante tu primer reto.
-import { crearIncidencia } from "./estado.js";
-import { renderizar, mostrarMensaje } from "./interfaz.js";
+import { crearIncidencia } from './estado.js';
+import { renderizar, mostrarMensaje } from './interfaz.js';
 
 export function iniciarFormulario() {
-  const formulario = document.querySelector("#form-incidencia");
+  const formulario = document.querySelector('#form-incidencia');
 
   // RETO A — Completa estos pasos:
   // 1. Escucha el evento "submit" del formulario con addEventListener().
@@ -19,9 +19,26 @@ export function iniciarFormulario() {
   // PISTA: const datos = new FormData(formulario);
   // PISTA: datos.get("titulo") y datos.get("prioridad")
 
+  formulario.addEventListener('submit', (evento) => {
+    evento.preventDefault();
+    const datos = new FormData(formulario);
+    let titulo = datos.get('titulo');
+    let prioridad = datos.get('prioridad');
+    if (typeof titulo === 'string' && titulo.trim().length >= 3) {
+      const incidencia = crearIncidencia({ titulo, prioridad });
+      if (incidencia) {
+        renderizar();
+        formulario.reset();
+        mostrarMensaje('Incidencia creada correctamente.');
+      } else {
+        mostrarMensaje('No se pudo crear la incidencia.');
+      }
+    }
+  });
+
   // Mientras esta función esté incompleta, el formulario no añade tarjetas.
-  void formulario;
-  void crearIncidencia;
-  void renderizar;
-  void mostrarMensaje;
+  //void formulario;
+  //void crearIncidencia;
+  //void renderizar;
+  //void mostrarMensaje;
 }
